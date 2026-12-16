@@ -378,10 +378,7 @@ ${meta.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="the
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logos/isotipo-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/logos/isotipo-192.png">
 <link rel="apple-touch-icon" href="/assets/logos/isotipo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="/assets/vendor/fuentes.css?v=${ASSET_V}">
 <link rel="stylesheet" href="/assets/css/styles.css?v=${ASSET_V}">
 ${(meta.css || []).map((c) => `<link rel="stylesheet" href="/assets/css/${c}.css?v=${ASSET_V}">`).join('\n')}
 <script>document.documentElement.classList.add('js')</script>
@@ -404,7 +401,7 @@ ${meta.layout === 'panel' ? `
 ${contenido}
 </main>
 <div class="avisos" role="status" aria-live="polite" data-avisos></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+<script src="/assets/vendor/anime-3.2.2.min.js" defer></script>
 ${(meta.js || []).map((j) => `<script src="/assets/js/${j}.js?v=${ASSET_V}" defer></script>`).join('\n')}
 <script src="/assets/js/amizoo.js?v=${ASSET_V}" defer></script>
 </body>
@@ -477,7 +474,7 @@ ${contenido}
 
 <a class="flot-wa" href="${WA}" aria-label="Escríbenos por WhatsApp">${ico('whatsapp-logo')}<span class="txt">WhatsApp</span></a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+<script src="/assets/vendor/anime-3.2.2.min.js" defer></script>
 <script src="/assets/js/main.js?v=${ASSET_V}" defer></script>
 ${(meta.js || []).map((j) => `<script src="/assets/js/${j}.js?v=${ASSET_V}" defer></script>`).join('\n')}
 <script src="/assets/js/amizoo.js?v=${ASSET_V}" defer></script>

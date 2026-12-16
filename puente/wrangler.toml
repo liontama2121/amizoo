@@ -1,0 +1,12 @@
+# Segunda dirección de AmiZoo: algunos operadores no llegan a las IP de amizoo.pages.dev.
+# Vive en la cuenta Juankmolina2121 (la de Pages y D1 es Dfml2003). Dirección: https://amizoo-vet.juankmolina2121.workers.dev
+# Desplegar desde fuera del repo, para no usar la clave de Dfml2003: npx wrangler deploy --config <repo>/puente/wrangler.toml
+name = "amizoo-vet"
+account_id = "28e97bc8838d81e69870777fb6c90ffe"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+DESTINO = "https://amizoo.pages.dev"

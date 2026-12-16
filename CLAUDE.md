@@ -10,6 +10,9 @@ Se trabaja por fases; mostrar resultado de cada fase y esperar visto bueno antes
 - Google Calendar solo como integración (OAuth offline, refresh token cifrado AES-GCM). Correos con Resend.
 - Zona horaria `America/Bogota` en todo. Secretos solo con `wrangler secret put`.
 
+## Convenciones
+- En Workers/Pages nunca guardar promesas ni objetos con I/O en variables de módulo compartidas entre requests. Solo datos ya resueltos o booleanos. Toda inicialización debe ser idempotente.
+
 ## Estructura
 - `src/pages/*.html` → contenido de cada página con cabecera `<!--meta {...} -->` y marcadores `{{...}}`.
 - `scripts/build.mjs` → genera `public/*.html` (layout común: cabecera, menú, pie, flotantes, asistente) y prerenderiza servicios, planes, zonas, FAQ y testimonios desde `public/data/*.json`. **Editar `src/`, nunca `public/*.html`** (son generados y están en .gitignore).

@@ -1,5 +1,6 @@
 // Correos con Resend. Sin RESEND_API_KEY (desarrollo) se registran en la consola y no se envían.
 import { fechaLocal, horaLocal } from './agenda.js';
+import { ESPERA_MS } from './util.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export { esc };
@@ -13,6 +14,7 @@ export async function enviarCorreo(env, { para, asunto, html, adjuntos }) {
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
+      signal: AbortSignal.timeout(ESPERA_MS),
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
         from: env.CORREO_REMITENTE || 'AmiZoo <onboarding@resend.dev>',

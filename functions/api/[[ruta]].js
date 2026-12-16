@@ -1,6 +1,6 @@
 // Enrutador único de /api/*. Cada ruta declara el rol que necesita:
 //   (sin rol) pública · 'sesion' cualquier usuario con sesión · admin por defecto en rutasAdmin.
-import { json, ErrorHttp } from '../_lib/util.js';
+import { json, ErrorHttp, envConLimite } from '../_lib/util.js';
 import { sesionDe } from '../_lib/sesion.js';
 import { rutasAuth } from '../_lib/rutas-auth.js';
 import { rutasPublicas, rutasCliente } from '../_lib/rutas-cliente.js';
@@ -20,7 +20,8 @@ const RUTAS = [
 ];
 
 export async function onRequest(ctx) {
-  const { request, env } = ctx;
+  const { request } = ctx;
+  const env = envConLimite(ctx.env);
   const url = new URL(request.url);
   try {
     let metodoValido = false;
@@ -38,6 +39,7 @@ export async function onRequest(ctx) {
     }
     return json({ error: metodoValido ? 'Método no permitido.' : 'No encontrado.' }, metodoValido ? 405 : 404);
   } catch (e) {
+    if (e instanceof ErrorHttp && e.status === 503) console.error('límite de espera', request.method, url.pathname);
     if (e instanceof ErrorHttp) return json({ error: e.message, ...e.extra }, e.status);
     console.error(e);
     return json({ error: 'Tuvimos un problema. Intenta de nuevo en un momento.' }, 500);

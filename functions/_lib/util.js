@@ -9,6 +9,32 @@ export class ErrorHttp extends Error {
 }
 export const fallo = (status, mensaje, extra) => { throw new ErrorHttp(status, mensaje, extra); };
 
+// Límite de espera: si D1 u otro servicio no responde, la petición termina con 503 en vez de quedarse colgada.
+export const ESPERA_MS = 5000;
+export function conLimite(promesa, { ms = ESPERA_MS, mensaje = 'Estamos tardando más de lo normal. Intenta de nuevo en un momento.' } = {}) {
+  let reloj;
+  const limite = new Promise((_, rechazar) => { reloj = setTimeout(() => rechazar(new ErrorHttp(503, mensaje)), ms); });
+  return Promise.race([promesa, limite]).finally(() => clearTimeout(reloj));
+}
+
+// Copia de env cuya DB aplica el límite a cada consulta. Se crea una por petición: nunca guardarla en una variable de módulo.
+// Una escritura que supera el límite pudo haberse guardado, por eso su mensaje pide revisar antes de repetir.
+export function envConLimite(env, ms = ESPERA_MS) {
+  const leer = (p) => conLimite(p, { ms });
+  const escribir = (p) => conLimite(p, { ms, mensaje: 'Estamos tardando más de lo normal. Antes de repetir, revisa si el cambio quedó guardado.' });
+  const envolver = (st) => ({
+    original: st,
+    bind: (...a) => envolver(st.bind(...a)),
+    first: (...a) => leer(st.first(...a)),
+    all: () => leer(st.all()),
+    run: () => escribir(st.run()),
+  });
+  return {
+    ...env,
+    DB: { prepare: (sql) => envolver(env.DB.prepare(sql)), batch: (lista) => escribir(env.DB.batch(lista.map((s) => s.original))) },
+  };
+}
+
 export const json = (datos, status = 200, headers = {}) =>
   new Response(JSON.stringify(datos), {
     status,
